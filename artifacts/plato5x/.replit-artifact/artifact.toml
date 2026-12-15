@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Plato5X"
+description = "A premium landing page for Plato5X, an off-grid five-output data center infrastructure design, featuring an animated engineering visualization and briefing request form."
+version = "1.0.0"
+id = "artifacts/plato5x"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22056
+
+[services.development]
+run = "pnpm --filter @workspace/plato5x run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/plato5x", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/plato5x/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22056"
+BASE_PATH = "/"
