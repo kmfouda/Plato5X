@@ -1,0 +1,26 @@
+# Netlify build settings for the Plato5X site (pnpm monorepo exported from Replit)
+[build]
+  base = "/"
+  command = "pnpm install --frozen-lockfile --filter @workspace/plato5x... && pnpm --filter @workspace/plato5x run build"
+  publish = "artifacts/plato5x/dist/public"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NODE_ENV = "production"
+  BASE_PATH = "/"
+
+# Single-page app routing (e.g. /blueprint)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Cache the film clips and hashed assets
+[[headers]]
+  for = "/film/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
